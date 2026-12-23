@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 
 typedef struct Node{ //struct tag
     //inside are members
@@ -7,6 +8,22 @@ typedef struct Node{ //struct tag
     struct Node *next; //pointer to another node
 
 } Node; //alias
+
+
+
+//function return pointer to of a node
+Node *create(int val){
+
+    //memory for node and store address
+    Node *p = malloc(sizeof (Node));
+    //no mem, leave
+    if (!p) exit(1);
+    //assign val
+    p -> val = val;
+    //no next yet
+    p-> next = NULL;
+    return p;
+}
 
 void printList(Node *p){
     for (; p != NULL; p = p->next){
